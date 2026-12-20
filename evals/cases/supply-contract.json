@@ -1,0 +1,39 @@
+{
+  "id": "supply-contract",
+  "kind": "normal",
+  "pages": [
+    "SUPPLY AGREEMENT\nThis Supply Agreement is made on March 1, 2026 between Northwind Supplies Ltd. (the \"Supplier\") and Harbour Foods Inc. (the \"Customer\").\n1. Term. This Agreement begins on March 1, 2026 and continues for twelve (12) months. It renews automatically for successive twelve (12) month terms unless either party gives written notice of non-renewal at least ninety (90) days before the end of the then-current term.\n2. Payment. The Customer shall pay each invoice within fifteen (15) days of receipt. Late amounts bear interest at 2% per month.",
+    "3. Termination. The Supplier may terminate this Agreement at any time, for any reason, on thirty (30) days written notice. The Customer may terminate only for uncured material breach.\n4. Limitation of Liability. The Supplier's total liability under this Agreement shall not exceed one hundred dollars (CAD $100) in aggregate.\n5. Governing Law. This Agreement is governed by the laws of the State of Delaware.\nSigned: Maria Chen, for Northwind Supplies Ltd.; David Okafor, for Harbour Foods Inc."
+  ],
+  "expected": {
+    "document_type": "contract",
+    "parties": [
+      "Northwind Supplies Ltd.",
+      "Harbour Foods Inc."
+    ],
+    "risks": [
+      {
+        "clause_type": "auto_renewal",
+        "quote_contains": "renews automatically"
+      },
+      {
+        "clause_type": "payment_terms",
+        "quote_contains": "fifteen (15) days"
+      },
+      {
+        "clause_type": "termination",
+        "quote_contains": "terminate this Agreement at any time",
+        "min_severity": "medium"
+      },
+      {
+        "clause_type": "liability",
+        "quote_contains": "shall not exceed one hundred dollars",
+        "min_severity": "high"
+      },
+      {
+        "clause_type": "governing_law",
+        "quote_contains": "State of Delaware"
+      }
+    ]
+  }
+}

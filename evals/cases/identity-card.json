@@ -1,0 +1,14 @@
+{
+  "id": "identity-card",
+  "kind": "normal",
+  "pages": [
+    "PERMANENT RESIDENT CARD (SAMPLE - NOT A REAL DOCUMENT)\nSurname: SAMPLE\nGiven names: ALEX\nDate of birth: 1990-01-01\nDocument number: XX0000000\nCountry of issue: Canada\nIssue date: 2024-05-10\nExpiry date: 2029-05-10"
+  ],
+  "expected": {
+    "document_type": "identity_document",
+    "parties": [
+      "Alex Sample"
+    ],
+    "risks": []
+  }
+}

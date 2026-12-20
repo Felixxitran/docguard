@@ -1,0 +1,31 @@
+# Evaluation with the REAL models. Make this "required" in branch protection to block
+# a prompt/model change that degrades quality or security. Requires the ANTHROPIC_API_KEY secret.
+name: eval-live
+on:
+  workflow_dispatch:
+  schedule: [{ cron: "0 8 * * 1" }]            # every Monday: detects model drift
+  pull_request:
+    paths: ["app/llm/**", "evals/**"]
+jobs:
+  live-eval:
+    runs-on: ubuntu-latest
+    # PRs from forks do not have access to secrets
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Run live evaluation
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # LLM_CHAIN: anthropic:<model>   # optional: otherwise, use the configuration default
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "⚠️ ANTHROPIC_API_KEY secret is not set: live evaluation skipped." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python -m evals.run --live --summary "$GITHUB_STEP_SUMMARY" --json eval-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-report, path: eval-report.json, if-no-files-found: ignore }

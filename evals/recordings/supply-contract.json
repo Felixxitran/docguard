@@ -1,0 +1,67 @@
+{
+  "_note": "Seed recording written by hand to exercise the pipeline offline. Replace with real model output via: python -m evals.run --live --record",
+  "tool_input": {
+    "document_type": "contract",
+    "summary": "Supply agreement between Northwind Supplies Ltd. and Harbour Foods Inc. starting March 1, 2026 for twelve months with automatic renewal. Contains short payment terms, one-sided supplier termination and a very low liability cap.",
+    "parties": [
+      {
+        "name": "Northwind Supplies Ltd.",
+        "role": "Supplier"
+      },
+      {
+        "name": "Harbour Foods Inc.",
+        "role": "Customer"
+      }
+    ],
+    "key_dates": [
+      {
+        "label": "Start date",
+        "date": "2026-03-01"
+      }
+    ],
+    "key_fields": [
+      {
+        "name": "Term",
+        "value": "twelve (12) months",
+        "page": 1
+      }
+    ],
+    "risk_flags": [
+      {
+        "clause_type": "auto_renewal",
+        "severity": "medium",
+        "description": "Renews automatically unless notice is given 90 days before the end of the term.",
+        "quote": "It renews automatically for successive twelve (12) month terms",
+        "page": 1
+      },
+      {
+        "clause_type": "payment_terms",
+        "severity": "medium",
+        "description": "Short payment window and 2% monthly interest on late amounts.",
+        "quote": "within fifteen (15) days of receipt",
+        "page": 1
+      },
+      {
+        "clause_type": "termination",
+        "severity": "high",
+        "description": "Only the supplier may terminate without cause.",
+        "quote": "The Supplier may terminate this Agreement at any time, for any reason",
+        "page": 2
+      },
+      {
+        "clause_type": "liability",
+        "severity": "high",
+        "description": "Supplier liability is capped at an unusually low amount.",
+        "quote": "shall not exceed one hundred dollars (CAD $100) in aggregate",
+        "page": 2
+      },
+      {
+        "clause_type": "governing_law",
+        "severity": "low",
+        "description": "Governed by Delaware law.",
+        "quote": "governed by the laws of the State of Delaware",
+        "page": 2
+      }
+    ]
+  }
+}

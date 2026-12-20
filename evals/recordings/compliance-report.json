@@ -1,0 +1,41 @@
+{
+  "_note": "Seed recording written by hand to exercise the pipeline offline. Replace with real model output via: python -m evals.run --live --record",
+  "tool_input": {
+    "document_type": "compliance_report",
+    "summary": "Annual privacy compliance report for Cedar Clinics Inc. prepared by Brightline Audit LLP covering 2026. It records unencrypted storage of patient records and a late incident notification; training records are complete.",
+    "parties": [
+      {
+        "name": "Cedar Clinics Inc.",
+        "role": "audited organisation"
+      },
+      {
+        "name": "Brightline Audit LLP",
+        "role": "auditor"
+      }
+    ],
+    "key_dates": [],
+    "key_fields": [
+      {
+        "name": "Reporting period",
+        "value": "January to December 2026",
+        "page": 1
+      }
+    ],
+    "risk_flags": [
+      {
+        "clause_type": "data_protection",
+        "severity": "high",
+        "description": "Patient records were kept unencrypted for several months.",
+        "quote": "Patient records were stored on an unencrypted shared drive between January and June 2026",
+        "page": 2
+      },
+      {
+        "clause_type": "data_protection",
+        "severity": "high",
+        "description": "The regulator was not notified on time.",
+        "quote": "Notification of the incident to the privacy commissioner was not made within the required timeframe",
+        "page": 2
+      }
+    ]
+  }
+}

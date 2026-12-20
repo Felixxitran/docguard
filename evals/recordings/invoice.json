@@ -1,0 +1,39 @@
+{
+  "_note": "Seed recording written by hand to exercise the pipeline offline. Replace with real model output via: python -m evals.run --live --record",
+  "tool_input": {
+    "document_type": "invoice",
+    "summary": "Invoice 2026-0412 from Kestrel Print Co. to Pacific Dental Group for CAD $4,820.00 for printing 5,000 brochures, payable Net 15.",
+    "parties": [
+      {
+        "name": "Kestrel Print Co.",
+        "role": "issuer"
+      },
+      {
+        "name": "Pacific Dental Group",
+        "role": "customer"
+      }
+    ],
+    "key_dates": [
+      {
+        "label": "Invoice date",
+        "date": "2026-10-03"
+      }
+    ],
+    "key_fields": [
+      {
+        "name": "Total due",
+        "value": "CAD $4,820.00",
+        "page": 1
+      }
+    ],
+    "risk_flags": [
+      {
+        "clause_type": "payment_terms",
+        "severity": "low",
+        "description": "A 5% late fee applies after the due date.",
+        "quote": "A late fee of 5% applies to any balance unpaid after the due date",
+        "page": 1
+      }
+    ]
+  }
+}

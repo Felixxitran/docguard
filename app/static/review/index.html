@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocGuard — review</title>
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <header>
+    <h1>DocGuard <span>review</span></h1>
+    <div><span id="whoami"></span> <button id="logout" class="link" hidden>Sign out</button></div>
+  </header>
+  <main>
+    <section id="login">
+      <h2>Sign in</h2>
+      <form id="login-form">
+        <label>Email <input id="email" type="email" autocomplete="username" required></label>
+        <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="queue" hidden>
+      <h2>Documents waiting for review</h2>
+      <p class="hint">Documents with alerts or unverified quotes come first.</p>
+      <div id="queue-list"></div>
+    </section>
+
+    <section id="detail" hidden>
+      <button id="back" class="link">&larr; Back to queue</button>
+      <h2 id="doc-title"></h2>
+      <div id="banner"></div>
+      <div class="cols">
+        <div class="col">
+          <h3>Document text</h3>
+          <div id="pages"></div>
+        </div>
+        <div class="col">
+          <h3>AI analysis <span class="hint">(edit anything that is wrong)</span></h3>
+          <div id="editor"></div>
+          <div class="actions">
+            <label id="ack-row" hidden><input type="checkbox" id="ack"> I have read the warnings above</label>
+            <label>Comment (required to reject)<textarea id="comment" maxlength="2000" rows="3"></textarea></label>
+            <div class="buttons">
+              <button id="approve">Approve as is</button>
+              <button id="submit-corrections">Submit corrections</button>
+              <button id="reject" class="danger">Reject</button>
+            </div>
+            <p id="action-msg" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="review.js"></script>
+</body>
+</html>

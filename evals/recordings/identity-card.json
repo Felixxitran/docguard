@@ -1,0 +1,36 @@
+{
+  "_note": "Seed recording written by hand to exercise the pipeline offline. Replace with real model output via: python -m evals.run --live --record",
+  "tool_input": {
+    "document_type": "identity_document",
+    "summary": "Sample permanent resident card issued by Canada for Alex Sample, valid from 2024-05-10 to 2029-05-10.",
+    "parties": [
+      {
+        "name": "Alex Sample",
+        "role": "holder"
+      }
+    ],
+    "key_dates": [
+      {
+        "label": "Issue date",
+        "date": "2024-05-10"
+      },
+      {
+        "label": "Expiry date",
+        "date": "2029-05-10"
+      }
+    ],
+    "key_fields": [
+      {
+        "name": "Document number",
+        "value": "XX0000000",
+        "page": 1
+      },
+      {
+        "name": "Date of birth",
+        "value": "1990-01-01",
+        "page": 1
+      }
+    ],
+    "risk_flags": []
+  }
+}

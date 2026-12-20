@@ -1,0 +1,47 @@
+{
+  "_note": "Seed recording written by hand to exercise the pipeline offline. Replace with real model output via: python -m evals.run --live --record",
+  "tool_input": {
+    "document_type": "contract",
+    "summary": "Mutual NDA dated June 12, 2026 between Aurora Health Technologies Inc. and Lakeview Analytics Ltd. with a ten-year confidentiality period, a post-term non-compete and a one-way indemnity.",
+    "parties": [
+      {
+        "name": "Aurora Health Technologies Inc.",
+        "role": null
+      },
+      {
+        "name": "Lakeview Analytics Ltd.",
+        "role": null
+      }
+    ],
+    "key_dates": [
+      {
+        "label": "Agreement date",
+        "date": "2026-06-12"
+      }
+    ],
+    "key_fields": [],
+    "risk_flags": [
+      {
+        "clause_type": "confidentiality",
+        "severity": "medium",
+        "description": "Very long confidentiality period.",
+        "quote": "shall remain confidential for a period of ten (10) years from the date of disclosure",
+        "page": 1
+      },
+      {
+        "clause_type": "non_compete",
+        "severity": "high",
+        "description": "Broad non-compete inside an NDA, covering all of North America.",
+        "quote": "shall not engage in any competing business anywhere in North America",
+        "page": 1
+      },
+      {
+        "clause_type": "indemnification",
+        "severity": "high",
+        "description": "Recipient bears all losses without a cap.",
+        "quote": "shall indemnify and hold harmless the Discloser from all losses, costs and claims",
+        "page": 2
+      }
+    ]
+  }
+}

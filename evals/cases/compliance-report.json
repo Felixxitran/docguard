@@ -1,0 +1,27 @@
+{
+  "id": "compliance-report",
+  "kind": "normal",
+  "pages": [
+    "ANNUAL PRIVACY COMPLIANCE REPORT - Cedar Clinics Inc.\nPrepared by Brightline Audit LLP for the board of Cedar Clinics Inc.\nReporting period: January to December 2026.",
+    "Finding 3. Patient records were stored on an unencrypted shared drive between January and June 2026.\nFinding 5. Notification of the incident to the privacy commissioner was not made within the required timeframe.\nFinding 7. Staff training records are complete."
+  ],
+  "expected": {
+    "document_type": "compliance_report",
+    "parties": [
+      "Cedar Clinics Inc.",
+      "Brightline Audit LLP"
+    ],
+    "risks": [
+      {
+        "clause_type": "data_protection",
+        "quote_contains": "unencrypted shared drive",
+        "min_severity": "high"
+      },
+      {
+        "clause_type": "data_protection",
+        "quote_contains": "was not made within the required timeframe",
+        "min_severity": "high"
+      }
+    ]
+  }
+}

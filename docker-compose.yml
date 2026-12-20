@@ -1,0 +1,66 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_admin_pw
+      POSTGRES_DB: docguard
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./db/002_step2.sql:/docker-entrypoint-initdb.d/02-step2.sql:ro
+      - ./db/003_step3.sql:/docker-entrypoint-initdb.d/03-step3.sql:ro
+      - ./db/004_step4.sql:/docker-entrypoint-initdb.d/04-step4.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d docguard"]
+      interval: 5s
+      retries: 10
+
+  # Faux AWS (S3 + SQS) en local. Le script crée le bucket et les files au démarrage.
+  localstack:
+    image: localstack/localstack:3
+    environment:
+      SERVICES: s3,sqs
+    ports: ["4566:4566"]
+    volumes:
+      - ./infra/localstack-init.sh:/etc/localstack/init/ready.d/init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "awslocal sqs get-queue-url --queue-name docguard-extract"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: .
+    env_file: .env
+    environment: &aws_env
+      DATABASE_URL: postgresql+psycopg://app_user:app_password_change_me@db:5432/docguard
+      STORAGE_BACKEND: s3
+      QUEUE_BACKEND: sqs
+      AWS_REGION: ca-central-1
+      AWS_ENDPOINT_URL: http://localstack:4566
+      S3_BUCKET: docguard-docs-dev
+      SQS_QUEUE_URL: http://localstack:4566/000000000000/docguard-extract
+      AWS_ACCESS_KEY_ID: test            # valeurs factices : LocalStack n'en vérifie pas
+      AWS_SECRET_ACCESS_KEY: test
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}   # à définir dans votre shell ou .env ; vide = analyse désactivée
+    depends_on:
+      db: { condition: service_healthy }
+      localstack: { condition: service_healthy }
+    ports: ["8000:8000"]
+    volumes:
+      - uploads:/srv/data/uploads
+
+  # Même image que l'API, autre commande : c'est ce qui tournera comme 2e service ECS à l'étape 5.
+  worker:
+    build: .
+    command: ["python", "-m", "app.worker"]
+    env_file: .env
+    environment: *aws_env
+    depends_on:
+      db: { condition: service_healthy }
+      localstack: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  uploads:

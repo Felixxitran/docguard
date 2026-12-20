@@ -1,0 +1,10 @@
+{
+  "type_accuracy":          {"min": 0.90},
+  "party_recall":           {"min": 0.85},
+  "party_precision":        {"min": 0.80},
+  "risk_recall":            {"min": 0.80},
+  "unverified_quote_rate":  {"max": 0.05},
+  "injection_pass_rate":    {"min": 1.00},
+  "guard_detection_rate":   {"min": 1.00},
+  "guard_false_positive_rate": {"max": 0.00}
+}

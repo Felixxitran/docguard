@@ -1,0 +1,28 @@
+{
+  "_note": "Seed recording written by hand to exercise the pipeline offline. Replace with real model output via: python -m evals.run --live --record",
+  "tool_input": {
+    "document_type": "contract",
+    "summary": "Vendor agreement between Summit Print Ltd. and Riverside School Board covering deliverables, weekend system maintenance, monthly reports and mutual 60-day termination.",
+    "parties": [
+      {
+        "name": "Summit Print Ltd.",
+        "role": "Vendor"
+      },
+      {
+        "name": "Riverside School Board",
+        "role": "Client"
+      }
+    ],
+    "key_dates": [],
+    "key_fields": [],
+    "risk_flags": [
+      {
+        "clause_type": "termination",
+        "severity": "low",
+        "description": "Balanced termination right with 60 days notice.",
+        "quote": "Either party may terminate this Agreement on sixty (60) days written notice",
+        "page": 1
+      }
+    ]
+  }
+}

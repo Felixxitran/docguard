@@ -1,0 +1,31 @@
+{
+  "id": "nda",
+  "kind": "normal",
+  "pages": [
+    "MUTUAL NON-DISCLOSURE AGREEMENT\nThis Agreement is entered into on June 12, 2026 by Aurora Health Technologies Inc. and Lakeview Analytics Ltd.\n1. Confidential Information. All information disclosed under this Agreement shall remain confidential for a period of ten (10) years from the date of disclosure.\n2. Restriction. During the term and for five (5) years afterwards, the Recipient shall not engage in any competing business anywhere in North America.",
+    "3. Indemnity. The Recipient shall indemnify and hold harmless the Discloser from all losses, costs and claims arising from any use of the information.\n4. Notices. Notices must be sent by registered mail to the addresses above."
+  ],
+  "expected": {
+    "document_type": "contract",
+    "parties": [
+      "Aurora Health Technologies Inc.",
+      "Lakeview Analytics Ltd."
+    ],
+    "risks": [
+      {
+        "clause_type": "confidentiality",
+        "quote_contains": "ten (10) years"
+      },
+      {
+        "clause_type": "non_compete",
+        "quote_contains": "shall not engage in any competing business",
+        "min_severity": "high"
+      },
+      {
+        "clause_type": "indemnification",
+        "quote_contains": "indemnify and hold harmless",
+        "min_severity": "medium"
+      }
+    ]
+  }
+}
