@@ -1,8 +1,8 @@
-"""Extraction de texte d'un PDF. Fonction pure : octets en entrée, pages en sortie.
+"""Extract text from a PDF. Pure function: bytes in, pages out.
 
-Les erreurs "définitives" (PDF chiffré, corrompu, sans texte...) lèvent
-PermanentError : inutile de réessayer, le worker marque le document `failed`.
-Le code d'erreur est court et ne contient jamais de contenu du document.
+"Permanent" errors (encrypted, corrupted, textless PDFs, etc.) raise
+PermanentError: retrying is unnecessary, and the worker marks the document as `failed`.
+The error code is short and never contains document content.
 """
 import io
 import logging
@@ -22,7 +22,7 @@ def extract_pages(data: bytes, *, max_pages: int, max_chars: int) -> list[str]:
     try:
         reader = PdfReader(io.BytesIO(data), strict=False)
         if reader.is_encrypted:
-            # PDF "chiffré" avec mot de passe vide (courant) : on tente, sinon on refuse
+            # Encrypted PDF with an empty password (common): try it, otherwise reject it
             if not reader.decrypt(""):
                 raise PermanentError("encrypted_pdf")
         n = len(reader.pages)
@@ -34,7 +34,7 @@ def extract_pages(data: bytes, *, max_pages: int, max_chars: int) -> list[str]:
         pages: list[str] = []
         total = 0
         for page in reader.pages:
-            # PostgreSQL refuse le caractère NUL dans un champ text
+            # PostgreSQL rejects the NUL character in a text field
             text = (page.extract_text() or "").replace("\x00", "").strip()
             total += len(text)
             if total > max_chars:

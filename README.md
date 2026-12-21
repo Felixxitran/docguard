@@ -30,8 +30,3 @@ curl -X POST localhost:8000/auth/signup -H 'content-type: application/json' \
   -d '{"organization":"Cabinet Demo","email":"me@example.com","password":"a-very-strong-password"}'
 ```
 
-## Next steps
-2. Encrypted S3 (ca-central-1) + SQS queue + extraction worker
-3. LLM layer (fallbacks, retries, per-client budgets) + validated JSON schemas
-4. CI evaluations and prompt-injection tests
-5. Terraform + ECS, observability, and load testing (k6)
